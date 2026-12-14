@@ -1,117 +1,60 @@
-﻿# 🚀 Shikhar Bajpai Portfolio
+# Shikhar Bajpai — Developer Portfolio
 
-A React-based **glassmorphism personal portfolio** showcasing my Flutter development, UI/UX, and real-world projects.
+A responsive personal portfolio built with React and Vite. It showcases Shikhar's mobile and web projects, experience, skills, and approach to building products.
 
-This portfolio highlights my work in:
-- 📱 Flutter App Development
-- 🎨 UI/UX Design
-- 🌐 Web Projects
-- 📊 IoT Dashboards
-- 💻 Coding Platforms
+**Portfolio:** [shikhar-xi.me](https://www.shikhar-xi.me/)
 
----
+## Features
 
-## ✨ Live Portfolio
-🔗 **Live Demo:** [View Portfolio](https://shikhar-bajpai-portfolio.vercel.app/)
+- Responsive layouts for mobile, tablet, and desktop
+- Animated sections and smooth scrolling
+- Interactive project explorer with project filters and screenshots
+- Reduced-motion support
+- Project details and links managed in source data files
 
----
+## Tech stack
 
-## 🛠️ Tech Stack
-- **React** and **Vite**
-- **Tailwind CSS**
-- **GSAP** and **Lenis** animations
-- **Three.js** interactive phone
-- **Responsive design**
+- React 19
+- Vite
+- Tailwind CSS 4
+- GSAP
+- Lenis
+- Lucide React
 
-## 🚀 Run locally
+## Getting started
+
+Install [Node.js](https://nodejs.org/) and npm, then run:
+
 ```bash
 npm install
 npm run dev
 ```
 
-The root URL opens the React portfolio. Run `npm run build` to create a production build.
+Vite prints a local development URL in the terminal.
 
----
+## Scripts
 
-## 📂 Featured Projects
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create the production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
 
-### 🎲 Flutter Dice App
-A simple Flutter app showcasing:
-- smooth animations
-- state management
-- responsive UI
+## Project structure
 
-🔗 GitHub: https://github.com/shikhar11x/Flutter-Dice<br>
-🔗 Live Demo: https://flutter-dice-blazestack.vercel.app/
+```text
+src/
+  animations/    GSAP and smooth-scroll setup
+  components/    Reusable UI and layout components
+  data/          Portfolio content and project details
+  hooks/         Shared React hooks
+  sections/      Portfolio page sections
+  styles/        Global styles
+preview/         Project screenshots shown in the portfolio
+```
 
----
+Update `src/data/personalInfo.js` to edit the profile and contact links, and `src/data/portfolioProjects.js` to update featured projects. Place or replace project screenshots under `preview/`.
 
-### 🌍 Smart Classroom IoT
-IoT-based classroom monitoring system with:
-- real-time dashboard
-- analytics
-- live sensor data
-- environment insights
+## Deployment
 
-🔗 GitHub: https://github.com/shikhar11x/IoT-Based-Smart-Classroom-Environment-Monitoring-System-6th-SEM<br>
-🔗 Live Demo: https://smartclassroomk.vercel.app/
-
----
-
-### 💻 Coding Interview Platform
-An industry-ready coding interview practice platform featuring:
-- coding timer
-- DSA questions
-- performance tracking
-- clean UI
-
-🔗 GitHub: https://github.com/shikhar11x/VirtualCodingInterviewPlatform<br>
-🔗 Live Demo: https://codein-blazestack.vercel.app/
-
----
-
-### 🚇 Delhi Metro UI/UX Redesign
-A Figma-based redesign concept focused on:
-- modern navigation
-- better commuter UX
-- simplified flow
-- clean interface
-
-🔗 Figma: https://www.figma.com/design/RhKKiHmRMf2muWZUPr02Qm/TEAM-BlaZeSTACK?t=RP1i8ui770MlzzaW-1
-
----
-
-## 📱 Responsive Design
-The portfolio is fully responsive and optimized for:
-- 💻 Desktop
-- 📱 Mobile
-- 📲 Tablets
-
----
-
-## 📬 Connect With Me
-- 💼 LinkedIn: https://www.linkedin.com/in/shikharbajpai1/
-- 🐙 GitHub: https://github.com/shikhar11x
-- 📧 Email: shikhar11x@gmail.com
-
----
-
-## ⭐ About Me
-I’m **Shikhar Bajpai**, a **B.Tech CSE student (2027)** at **KR Mangalam University**, passionate about:
-
-- Flutter Development
-- UI/UX Design
-- App Development
-- Hackathons
-- IoT Solutions
-- Real-world Product Building
-
-Currently open to:
-- 🚀 Flutter Internships
-- 💼 Freelance Projects
-- 🤝 Collaborations
-
----
-
-## 📄 License
-This project is open-source and available under the **MIT License**.
+The project is configured for Vercel. The `vercel.json` settings use `npm run build` and publish the generated `dist/` directory.
