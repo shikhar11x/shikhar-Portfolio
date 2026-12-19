@@ -1,8 +1,95 @@
 import { useEffect, useState } from "react";
+import { GitCommitHorizontal, Star } from "lucide-react";
 import { portfolioProjects, projectFilters } from "../../data/portfolioProjects";
 import Reveal from "../common/Reveal";
 import Button from "../common/Button";
 import Tag from "../common/Tag";
+
+function GitHubActivity({ repositoryUrl }) {
+  const [activity, setActivity] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
+  const repository = new URL(repositoryUrl).pathname.split("/").filter(Boolean).pop();
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let isCurrent = true;
+    setActivity(null);
+    setLoading(true);
+    setUnavailable(false);
+
+    fetch(`/api/github/project?repo=${encodeURIComponent(repository)}`, {
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`GitHub activity request failed (${response.status})`);
+        return response.json();
+      })
+      .then((data) => {
+        if (
+          !Number.isInteger(data.stars) ||
+          !Number.isInteger(data.commitCount) ||
+          !Array.isArray(data.commits)
+        ) {
+          throw new Error("GitHub activity response was incomplete");
+        }
+        if (!isCurrent) return;
+        setActivity(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        if (!isCurrent || error.name === "AbortError") return;
+        setUnavailable(true);
+        setLoading(false);
+      });
+
+    return () => {
+      isCurrent = false;
+      controller.abort();
+    };
+  }, [repository]);
+
+  return (
+    <div className="project-github-activity" aria-live="polite">
+      {loading && <p role="status">Loading GitHub stars and recent commits…</p>}
+      {unavailable && (
+        <p role="status">Live GitHub activity is unavailable right now. Use the repository link for full history.</p>
+      )}
+      {activity && (
+        <>
+          <div className="project-github-stars">
+            <span><Star aria-hidden="true" size={16} /> {activity.stars.toLocaleString()} stars</span>
+            <span>
+              <GitCommitHorizontal aria-hidden="true" size={16} />
+              {activity.commitCount.toLocaleString()} commits
+            </span>
+          </div>
+          {activity.commits.length > 0 ? (
+            <ul>
+              {activity.commits.map((commit) => {
+                const date = commit.date ? new Date(commit.date) : null;
+                const formattedDate =
+                  date && !Number.isNaN(date.getTime())
+                    ? date.toLocaleDateString(undefined, { month: "short", day: "numeric" })
+                    : null;
+                return (
+                  <li key={commit.sha}>
+                    <a href={commit.url} target="_blank" rel="noopener noreferrer" title={commit.message}>
+                      {commit.message}
+                    </a>
+                    {formattedDate && <time dateTime={commit.date}>{formattedDate}</time>}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="project-github-empty">No commits to show yet.</p>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
 
 function MonitorPreview({ project, src }) {
   const liveLink = project.links.find(([, url]) => /vercel/i.test(url));
@@ -272,6 +359,7 @@ export default function ProjectExplorer({ selectedSlug, onSelectProject }) {
                   {label}
                 </Button>
               ))}
+              {project.githubUrl && <GitHubActivity repositoryUrl={project.githubUrl} />}
             </div>
           </Reveal>
         </div>

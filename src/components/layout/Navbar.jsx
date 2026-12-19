@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Mail } from "lucide-react";
 import { navigation } from "../../data/navigation";
 import { personalInfo } from "../../data/personalInfo";
 import { scrollToTarget, stopScroll, startScroll } from "../../animations/smoothScroll";
@@ -67,7 +66,7 @@ export default function Navbar({ ready }) {
 
         <ul
           id="site-menu"
-          className={`menu-panel fixed inset-x-0 top-16 bottom-0 flex flex-col justify-end gap-1 bg-bg px-5 pb-12 lg:static lg:flex lg:flex-row lg:gap-8 lg:bg-transparent lg:p-0 ${open ? "open" : ""}`}
+          className={`menu-panel fixed inset-x-0 top-16 bottom-0 flex flex-col justify-end gap-1 bg-bg px-5 pb-12 lg:static lg:flex lg:flex-1 lg:flex-row lg:justify-evenly lg:gap-3 lg:bg-transparent lg:p-0 xl:gap-5 ${open ? "open" : ""}`}
           style={{ listStyle: "none", margin: 0 }}
         >
           {navigation.map((item) => (
@@ -85,17 +84,6 @@ export default function Navbar({ ready }) {
             </li>
           ))}
         </ul>
-
-        {personalInfo.email && (
-          <a
-            className="nav-email-action"
-            href={`mailto:${personalInfo.email}`}
-            aria-label={`Email ${personalInfo.name}`}
-            title={`Email ${personalInfo.name}`}
-          >
-            <Mail size={18} aria-hidden="true" />
-          </a>
-        )}
 
         <button
           type="button"
