@@ -20,7 +20,7 @@ export const personalInfo = {
   website: "https://www.shikhar-xi.me/",
   linkedin: "https://www.linkedin.com/in/shikhar11x/",
   github: "https://github.com/shikhar11x",
-  resume: "", // e.g. "/ShikharBajpai-Resume.pdf" after adding the file to /public
+  resume: "/ShikharBajpai-Resume.pdf",
   location: "Gurugram",
   timeZone: "Asia/Kolkata",
 };

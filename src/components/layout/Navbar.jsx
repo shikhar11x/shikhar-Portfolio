@@ -54,7 +54,11 @@ export default function Navbar({ ready }) {
         aria-hidden="true"
         className={`absolute inset-0 -z-10 bg-bg/85 backdrop-blur-md transition-opacity duration-300 ${scrolled || open ? "opacity-100" : "opacity-0"}`}
       />
-      <nav aria-label="Primary" className={`nav-shell flex h-14 items-center justify-between ${open ? "menu-open" : ""}`}>
+      <nav
+        aria-label="Primary"
+        className={`nav-shell flex h-14 items-center justify-between ${open ? "menu-open" : ""}`}
+        style={open ? { backdropFilter: "none", WebkitBackdropFilter: "none" } : undefined}
+      >
         <a href="#hero" onClick={(e) => go(e, "#hero")} aria-label={`${personalInfo.name}, back to top`} className="nav-brand">
           <img src={profileImage} alt="" width="36" height="36" />
           <span>{personalInfo.name}</span>
@@ -71,7 +75,7 @@ export default function Navbar({ ready }) {
                 href={item.href}
                 onClick={(e) => go(e, item.href)}
                 aria-current={active === item.href ? "true" : undefined}
-                className={`block py-1 text-[3.2rem] leading-[1.05] no-underline transition-colors font-display uppercase md:py-2 md:font-body md:text-base md:normal-case md:font-medium ${
+                className={`block whitespace-nowrap py-1 text-[clamp(2rem,10vw,3.2rem)] leading-[1.05] no-underline transition-colors font-display uppercase md:py-2 md:font-body md:text-base md:normal-case md:font-medium ${
                   active === item.href ? "text-white" : "text-ink md:text-mute"
                 } hover:text-ice`}
               >

@@ -12,6 +12,7 @@ import Skills from "./sections/Skills";
 import Experience from "./sections/Experience";
 import Approach from "./sections/Approach";
 import Contact from "./sections/Contact";
+import Resume from "./sections/Resume";
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -42,6 +43,7 @@ export default function App() {
         <Experience />
         <Approach />
         <Contact />
+        <Resume />
       </main>
       <Footer />
     </SmoothScroll>
