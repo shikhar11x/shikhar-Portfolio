@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Flutter-codeLink",
+    "description": "A real-time collaborative code editor built with Flutter Web, enabling multi-user coding, live synchronization, and online code execution.",
+    "language": "JavaScript",
+    "stars": 4,
+    "url": "https://github.com/shikhar11x/Flutter-codeLink"
+  },
+  {
+    "name": "Bill-Forge",
+    "description": "Offline-first billing and shop management with invoices, inventory, customers, and PDF receipts.",
+    "language": "Dart",
+    "stars": 1,
+    "url": "https://github.com/shikhar11x/Bill-Forge"
+  },
+  {
+    "name": "bookmygroom",
+    "description": "Salon discovery and booking with online payments, stylist scheduling, and QR check-in.",
+    "language": "Dart",
+    "stars": 1,
+    "url": "https://github.com/shikhar11x/bookmygroom"
+  }
+]

@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "../../animations/gsapConfig";
 import { setLenis } from "../../animations/smoothScroll";
 import useReducedMotion from "../../hooks/useReducedMotion";
+import useTouchDevice from "../../hooks/useTouchDevice";
 
 /**
  * Lenis smooth scrolling driven by GSAP's ticker so ScrollTrigger stays in sync.
@@ -10,9 +11,10 @@ import useReducedMotion from "../../hooks/useReducedMotion";
  */
 export default function SmoothScroll({ children }) {
   const reduced = useReducedMotion();
+  const touchDevice = useTouchDevice();
 
   useEffect(() => {
-    if (reduced) return undefined;
+    if (reduced || touchDevice) return undefined;
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
     setLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);
@@ -24,7 +26,7 @@ export default function SmoothScroll({ children }) {
       lenis.destroy();
       setLenis(null);
     };
-  }, [reduced]);
+  }, [reduced, touchDevice]);
 
   return children;
 }

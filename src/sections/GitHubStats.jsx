@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import SectionHeading from "../components/common/SectionHeading";
+import pinnedRepositoryFallback from "../data/pinnedRepositories.json";
+import { personalInfo } from "../data/personalInfo";
+import Section from "../components/common/Section";
+import Card from "../components/common/Card";
 
-const profileUrl = "https://github.com/shikhar11x";
+const profileUrl = personalInfo.github;
+const githubLogin = new URL(profileUrl).pathname.split("/").filter(Boolean)[0];
+const profileFallback = {
+  avatarUrl: "/favicon.png",
+  name: personalInfo.name,
+  login: githubLogin,
+};
 const contributionsUrl = "https://github-contributions-api.jogruber.de/v4/shikhar11x?y=last";
 
 function summarizeContributions(payload) {
@@ -72,34 +82,45 @@ function summarizeContributions(payload) {
 }
 
 export default function GitHubStats() {
-  const [profile, setProfile] = useState(null);
-  const [profileError, setProfileError] = useState("");
+  const [profile, setProfile] = useState(profileFallback);
   const [contributions, setContributions] = useState(null);
   const [contributionError, setContributionError] = useState("");
+  const [pinnedRepositories, setPinnedRepositories] = useState(pinnedRepositoryFallback);
+  const [pinnedRepositoryError, setPinnedRepositoryError] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
 
-    async function loadProfile() {
+    async function loadGitHubData() {
       try {
-        const response = await fetch("https://api.github.com/users/shikhar11x", { signal: controller.signal });
-        if (!response.ok) throw new Error(`GitHub profile request failed (${response.status})`);
+        const response = await fetch("/api/github", { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(`GitHub data request failed (${response.status})`);
+        }
         const data = await response.json();
-        if (!data.avatar_url || !data.login) throw new Error("GitHub returned an incomplete profile");
+        if (
+          !data.profile?.avatarUrl ||
+          !data.profile.name ||
+          !data.profile.login ||
+          !Array.isArray(data.repositories)
+        ) {
+          throw new Error("GitHub returned incomplete profile or repository data");
+        }
 
-        setProfile({
-          avatarUrl: data.avatar_url,
-          name: data.name?.trim() || data.login,
-          login: data.login,
-        });
+        setProfile(data.profile);
+        setPinnedRepositories(data.repositories);
+        setPinnedRepositoryError("");
       } catch (loadError) {
         if (loadError.name !== "AbortError") {
-          setProfileError("GitHub profile details are unavailable right now.");
+          console.error("Could not refresh live GitHub profile data.", loadError);
+          setProfile(profileFallback);
+          setPinnedRepositories(pinnedRepositoryFallback);
+          setPinnedRepositoryError("Showing saved GitHub details; live updates are temporarily unavailable.");
         }
       }
     }
 
-    loadProfile();
+    loadGitHubData();
     return () => controller.abort();
   }, []);
 
@@ -132,8 +153,7 @@ export default function GitHubStats() {
   }, []);
 
   return (
-    <section id="github-stats" className="github-section section border-t border-line">
-      <div className="container-x">
+    <Section id="github-stats" className="github-section">
         <div className="github-heading">
           <div className="github-heading-title">
             <span className="github-mark" aria-hidden="true">
@@ -143,7 +163,7 @@ export default function GitHubStats() {
             </span>
             <div>
               <p className="projects-kicker">Open source · GitHub</p>
-              <SectionHeading title="GitHub" className="github-title mb-2" />
+              <SectionHeading title="GitHub" className="mb-2" />
             </div>
           </div>
           {profile ? (
@@ -159,8 +179,6 @@ export default function GitHubStats() {
             </a>
           )}
         </div>
-        {profileError && <p className="github-status is-error" role="alert">{profileError}</p>}
-
         {contributions ? (
           <>
             <div className="github-contribution-panel">
@@ -219,7 +237,6 @@ export default function GitHubStats() {
                         <span
                           className={`github-calendar-day level-${day ? Math.min(Math.max(day.level, 0), 4) : "empty"}`}
                           title={day ? `${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}` : ""}
-                          style={{ "--cell-delay": `${weekIndex * 10 + dayIndex * 3}ms` }}
                           key={day?.date || `empty-${weekIndex}-${dayIndex}`}
                         />
                       ))}
@@ -240,7 +257,33 @@ export default function GitHubStats() {
             {contributionError || "Loading contribution history…"}
           </p>
         )}
-      </div>
-    </section>
+        <div className="github-pinned">
+          <div className="github-pinned-heading">
+            <h3>Pinned repositories</h3>
+            <a href={profileUrl} target="_blank" rel="noopener noreferrer">View GitHub profile</a>
+          </div>
+          {pinnedRepositoryError && <p className="github-refresh-status" role="status">{pinnedRepositoryError}</p>}
+          <div className="github-pinned-grid">
+            {pinnedRepositories.map((repository) => (
+              <Card
+                as="a"
+                interactive
+                className="github-repository-card"
+                href={repository.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={repository.name}
+              >
+                <strong>{repository.name}</strong>
+                <p>{repository.description}</p>
+                <span className="github-repository-meta">
+                  {repository.language && <span>{repository.language}</span>}
+                  <span>{repository.stars} stars</span>
+                </span>
+              </Card>
+            ))}
+          </div>
+        </div>
+    </Section>
   );
 }

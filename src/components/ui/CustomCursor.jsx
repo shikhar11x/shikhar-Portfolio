@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "../../animations/gsapConfig";
+import { motionDurationMs, motionEase } from "../../animations/motionTokens";
 
 /** Small lime dot that grows over links and buttons. Only mounts on fine-pointer devices. */
 export default function CustomCursor() {
@@ -11,8 +12,10 @@ export default function CustomCursor() {
     if (!fine || reduce || !dot.current) return undefined;
 
     const el = dot.current;
-    const x = gsap.quickTo(el, "x", { duration: 0.25, ease: "power3" });
-    const y = gsap.quickTo(el, "y", { duration: 0.25, ease: "power3" });
+    const duration = motionDurationMs("--dur-base") / 1000;
+    const ease = motionEase();
+    const x = gsap.quickTo(el, "x", { duration, ease });
+    const y = gsap.quickTo(el, "y", { duration, ease });
     const move = (e) => {
       const inNavigation = e.target.closest?.(".nav-shell");
       el.style.opacity = inNavigation ? 0 : 1;
@@ -23,7 +26,7 @@ export default function CustomCursor() {
       const inNavigation = e.target.closest(".nav-shell");
       const interactive = e.target.closest("a,button,[data-cursor]");
       if (inNavigation) el.style.opacity = 0;
-      gsap.to(el, { scale: inNavigation ? 0 : interactive ? 3.2 : 1, duration: 0.3 });
+      gsap.to(el, { scale: inNavigation ? 0 : interactive ? 3.2 : 1, duration, ease });
     };
     window.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerover", over);

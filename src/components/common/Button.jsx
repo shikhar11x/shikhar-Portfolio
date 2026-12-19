@@ -1,12 +1,28 @@
 import { ArrowUpRight } from "lucide-react";
 
-/** Link styled as a button. External URLs open safely in a new tab. */
-export default function Button({ href, variant = "ghost", children, icon = false, className = "", onClick, ...rest }) {
-  const external = /^https?:\/\//.test(href);
-  const cls = `btn ${variant === "lime" ? "btn-lime" : ""} ${className}`;
+const variants = {
+  primary: "btn--primary",
+  secondary: "btn--secondary",
+  ghost: "btn--ghost",
+};
+
+/** Link or button with shared interaction and focus styles. */
+export default function Button({
+  href,
+  variant = "secondary",
+  children,
+  icon = false,
+  className = "",
+  onClick,
+  ...rest
+}) {
+  const external = typeof href === "string" && /^https?:\/\//.test(href);
+  const Element = href ? "a" : "button";
+  const cls = `btn ${variants[variant] ?? variants.secondary} ${className}`;
+
   return (
-    <a
-      href={href}
+    <Element
+      {...(href ? { href } : { type: rest.type ?? "button" })}
       className={cls}
       onClick={onClick}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -14,6 +30,6 @@ export default function Button({ href, variant = "ghost", children, icon = false
     >
       {children}
       {icon && <ArrowUpRight size={18} aria-hidden="true" />}
-    </a>
+    </Element>
   );
 }

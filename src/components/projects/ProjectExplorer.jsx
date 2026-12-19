@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { useGSAP, gsap } from "../../animations/gsapConfig";
-import { revealOnScroll } from "../../animations/animationHelpers";
-import useReducedMotion from "../../hooks/useReducedMotion";
+import { useEffect, useState } from "react";
 import { portfolioProjects, projectFilters } from "../../data/portfolioProjects";
+import Reveal from "../common/Reveal";
+import Button from "../common/Button";
+import Tag from "../common/Tag";
 
 function MonitorPreview({ project, src }) {
   const liveLink = project.links.find(([, url]) => /vercel/i.test(url));
@@ -34,18 +34,19 @@ function PhonePreview({ project, src, className = "" }) {
 }
 
 export default function ProjectExplorer({ selectedSlug, onSelectProject }) {
-  const root = useRef(null);
-  const stage = useRef(null);
-  const reduced = useReducedMotion();
   const [filter, setFilter] = useState("all");
   const [monitorIndex, setMonitorIndex] = useState(0);
   const [phoneIndex, setPhoneIndex] = useState(0);
 
-  const visibleProjects = portfolioProjects.filter(
+  const filteredProjects = portfolioProjects.filter(
     (project) => filter === "all" || project.filters.includes(filter)
   );
+  const visibleFeaturedProjects = filteredProjects.filter((item) => item.featured);
+  const visibleMoreProjects = filteredProjects.filter((item) => !item.featured);
+  const visibleProjects = [...visibleFeaturedProjects, ...visibleMoreProjects];
   const project =
     visibleProjects.find((item) => item.slug === selectedSlug) ??
+    visibleFeaturedProjects[0] ??
     visibleProjects[0] ??
     portfolioProjects[0];
   const hasMonitor = project.monitorScreens.length > 0;
@@ -65,29 +66,6 @@ export default function ProjectExplorer({ selectedSlug, onSelectProject }) {
     }
   }, [filter, selectedSlug]);
 
-  useGSAP(
-    () => {
-      if (reduced) return;
-      revealOnScroll("[data-project-reveal]", { scope: root.current, y: 22 });
-    },
-    { scope: root, dependencies: [reduced] }
-  );
-
-  useGSAP(
-    () => {
-      if (reduced || !stage.current) return;
-      gsap.fromTo(
-        stage.current,
-        { autoAlpha: 0, y: 10 },
-        { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }
-      );
-    },
-    {
-      scope: root,
-      dependencies: [project.slug, monitorIndex, phoneIndex, reduced],
-    }
-  );
-
   const selectProject = (nextProject) => {
     setMonitorIndex(0);
     setPhoneIndex(0);
@@ -100,7 +78,9 @@ export default function ProjectExplorer({ selectedSlug, onSelectProject }) {
       (item) => nextFilter === "all" || item.filters.includes(nextFilter)
     );
     if (!nextProjects.some((item) => item.slug === selectedSlug)) {
-      selectProject(nextProjects[0]);
+      selectProject(
+        nextProjects.find((item) => item.featured) ?? nextProjects[0]
+      );
     }
   };
 
@@ -168,23 +148,24 @@ export default function ProjectExplorer({ selectedSlug, onSelectProject }) {
   };
 
   return (
-    <div className="html-project-explorer" ref={root}>
-      <div className="html-project-filters" role="group" aria-label="Filter projects" data-project-reveal>
+    <div className="html-project-explorer">
+      <Reveal className="html-project-filters" role="group" aria-label="Filter projects">
         {projectFilters.map((item) => (
-          <button
+          <Button
             key={item.id}
             type="button"
+            variant={filter === item.id ? "primary" : "ghost"}
             aria-pressed={filter === item.id}
             onClick={() => selectFilter(item.id)}
           >
             {item.label}
-          </button>
+          </Button>
         ))}
-      </div>
+      </Reveal>
 
       <div className="html-project-grid">
-        <div className="html-project-list" role="group" aria-label="Projects" data-project-reveal>
-          {visibleProjects.map((item) => (
+        <Reveal className="html-project-list" role="group" aria-label="Projects">
+          {visibleFeaturedProjects.map((item) => (
             <button
               key={item.slug}
               type="button"
@@ -193,13 +174,35 @@ export default function ProjectExplorer({ selectedSlug, onSelectProject }) {
               onClick={() => selectProject(item)}
             >
               <span>{item.title}</span>
-              <small>{item.platform}</small>
+              <Tag>{item.platform}</Tag>
             </button>
           ))}
-        </div>
+          {visibleMoreProjects.length > 0 && (
+            <details className="html-project-more">
+              <summary>More projects on GitHub ({visibleMoreProjects.length})</summary>
+              <div className="html-project-more-list">
+                {visibleMoreProjects.map((item) => (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    className={`html-project-item ${item.slug === project.slug ? "is-selected" : ""}`}
+                    aria-pressed={item.slug === project.slug}
+                    onClick={() => selectProject(item)}
+                  >
+                    <span>{item.title}</span>
+                    <Tag>{item.platform}</Tag>
+                  </button>
+                ))}
+                <a href="https://github.com/shikhar11x" target="_blank" rel="noopener noreferrer">
+                  Browse all repositories
+                </a>
+              </div>
+            </details>
+          )}
+        </Reveal>
 
         <div className="html-project-detail">
-          <div className="html-project-stage glass" ref={stage} aria-live="polite">
+          <div className="html-project-stage glass" aria-live="polite">
             {renderStage()}
             {project.screenshots.length > 1 && (
               <div className="th" aria-label={`${project.title} screenshots`}>
@@ -225,29 +228,52 @@ export default function ProjectExplorer({ selectedSlug, onSelectProject }) {
             )}
           </div>
 
-          <div className="html-project-info" data-project-reveal>
+          <Reveal className="html-project-info" staggerIndex={1}>
             <h3>
               {project.title}
-              <small>{project.platform}</small>
+              <Tag>{project.platform}</Tag>
             </h3>
             <div>
-              <p>{project.description}</p>
-              <p className="html-project-tech">{project.technologies.join(", ")}</p>
+              <p>{project.shortDescription}</p>
+              <div className="html-project-tech">
+                {project.techStack.map((technology) => <Tag key={technology} variant="subtle">{technology}</Tag>)}
+              </div>
+              {[
+                ["My role", project.role],
+                ["Challenge", project.challenge],
+                ["Solution", project.solution],
+                ["Result", project.result],
+              ].some(([, value]) => value) && (
+                <dl className="html-project-highlights">
+                  {[
+                    ["My role", project.role],
+                    ["Challenge", project.challenge],
+                    ["Solution", project.solution],
+                    ["Result", project.result],
+                  ]
+                    .filter(([, value]) => value)
+                    .map(([label, value]) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                </dl>
+              )}
             </div>
             <div className="html-project-links">
               {project.links.map(([label, url], index) => (
-                <a
+                <Button
                   key={url}
-                  className={`btn ${index === 0 ? "btn-lime" : ""}`}
+                  className="project-action"
+                  variant={index === 0 ? "primary" : "secondary"}
                   href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
                   {label}
-                </a>
+                </Button>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </div>

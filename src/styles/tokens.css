@@ -1,0 +1,158 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #190a30;
+  --surface: #2c1050;
+  --text: #ecebff;
+  --text-muted: #d2c9e0;
+  --accent: #871dfb;
+  --accent-soft: #7df9ff;
+  --accent-pink: #ff4d8d;
+  --line: rgb(255 255 255 / 12%);
+
+  --white: #fff;
+  --black: #000;
+  --green: #b7f7d1;
+  --blue: #aabaff;
+  --yellow: #f7d794;
+  --orange: #ff9f70;
+  --red: #ff7272;
+
+  --palette-000000: #000000;
+  --palette-3a2570: #3a2570;
+  --palette-14122e: #14122e;
+  --palette-a6a9d8: #a6a9d8;
+  --palette-05060b: #05060b;
+  --palette-d9c4ff: #d9c4ff;
+  --palette-05090c: #05090c;
+  --palette-07061c: #07061c;
+  --palette-080e14: #080e14;
+  --palette-0b1218: #0b1218;
+  --palette-101614: #101614;
+  --palette-101820: #101820;
+  --palette-101821: #101821;
+  --palette-121a20: #121a20;
+  --palette-14123a: #14123a;
+  --palette-16232c: #16232c;
+  --palette-17231f: #17231f;
+  --palette-17242c: #17242c;
+  --palette-172b32: #172b32;
+  --palette-18243b: #18243b;
+  --palette-1d342e: #1d342e;
+  --palette-1f0b35: #1f0b35;
+  --palette-236657: #236657;
+  --palette-27333b: #27333b;
+  --palette-28213b: #28213b;
+  --palette-28c840: #28c840;
+  --palette-2c2a63: #2c2a63;
+  --palette-30203b: #30203b;
+  --palette-318d7f: #318d7f;
+  --palette-342a24: #342a24;
+  --palette-38454d: #38454d;
+  --palette-398978: #398978;
+  --palette-3a1956: #3a1956;
+  --palette-3b185e: #3b185e;
+  --palette-438d7a: #438d7a;
+  --palette-4a4890: #4a4890;
+  --palette-4ade80: #4ade80;
+  --palette-4f8bff: #4f8bff;
+  --palette-542774: #542774;
+  --palette-59327e: #59327e;
+  --palette-597b50: #597b50;
+  --palette-5e776e: #5e776e;
+  --palette-65e6d2: #65e6d2;
+  --palette-71847b: #71847b;
+  --palette-739aff: #739aff;
+  --palette-783bb2: #783bb2;
+  --palette-7f63ff: #7f63ff;
+  --palette-80e39e: #80e39e;
+  --palette-84928b: #84928b;
+  --palette-85a0ff: #85a0ff;
+  --palette-8b9690: #8b9690;
+  --palette-9b8cff: #9b8cff;
+  --palette-a54bff: #a54bff;
+  --palette-a76e54: #a76e54;
+  --palette-a855f7: #a855f7;
+  --palette-a9f0bd: #a9f0bd;
+  --palette-aabaff: #aabaff;
+  --palette-ac91ff: #ac91ff;
+  --palette-b24be0: #b24be0;
+  --palette-b2fcff: #b2fcff;
+  --palette-b474ff: #b474ff;
+  --palette-b990ed: #b990ed;
+  --palette-bca7d2: #bca7d2;
+  --palette-c2bad2: #c2bad2;
+  --palette-c5b3ff: #c5b3ff;
+  --palette-d3b6ff: #d3b6ff;
+  --palette-d7e8df: #d7e8df;
+  --palette-e0e5df: #e0e5df;
+  --palette-e4e9e3: #e4e9e3;
+  --palette-e6eee0: #e6eee0;
+  --palette-e8eee9: #e8eee9;
+  --palette-e9ece8: #e9ece8;
+  --palette-edf5f7: #edf5f7;
+  --palette-f3e7df: #f3e7df;
+  --palette-f8f6f1: #f8f6f1;
+  --palette-febc2e: #febc2e;
+  --palette-ff5f57: #ff5f57;
+  --palette-ff78a8: #ff78a8;
+  --palette-ff9cbd: #ff9cbd;
+  --palette-ffbf69: #ffbf69;
+  --palette-ffd092: #ffd092;
+  --palette-ffffff: #ffffff;
+
+  --font-display-stack: "Unbounded", system-ui, sans-serif;
+  --font-body-stack: "Instrument Sans", system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --dur-none: 0ms;
+  --dur-drift: 45s;
+  --dur-ticker: 3200ms;
+  --dur-scroll: 1300ms;
+  --dur-scroll-indicator: 2s;
+  --dur-loader: 1200ms;
+  --dur-loader-exit: 900ms;
+  --stagger: 70ms;
+  --reveal-distance: 24px;
+
+  --type-small: clamp(0.8125rem, 0.9vw, 0.875rem);
+  --type-body: clamp(1rem, 1.1vw, 1.125rem);
+  --type-lg: clamp(1.125rem, 1.5vw, 1.375rem);
+  --type-xl: clamp(1.5rem, 2.3vw, 2rem);
+  --type-2xl: clamp(1.75rem, 3vw, 2.5rem);
+  --type-3xl: clamp(2.25rem, 5vw, 4rem);
+  --type-display: clamp(2.5rem, 9vw, 8rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 80px;
+  --space-8: 120px;
+  --section-space: clamp(var(--space-6), 8vw, var(--space-8));
+
+  --radius-small: 8px;
+  --radius-large: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity !important;
+    transition-duration: var(--dur-fast) !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

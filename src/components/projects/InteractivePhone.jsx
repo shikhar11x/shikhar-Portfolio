@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import useReducedMotion from "../../hooks/useReducedMotion";
+import useTouchDevice from "../../hooks/useTouchDevice";
+import { motionDurationMs, motionEase } from "../../animations/motionTokens";
 import { portfolioProjects } from "../../data/portfolioProjects";
 import { scrollToTarget } from "../../animations/smoothScroll";
 
@@ -20,16 +22,22 @@ function createPlaceholder(title) {
   canvas.height = screenHeight;
   const context = canvas.getContext("2d");
   const gradient = context.createLinearGradient(0, 0, screenWidth, screenHeight);
-  gradient.addColorStop(0, "#871dfb");
-  gradient.addColorStop(0.6, "#2c1050");
-  gradient.addColorStop(1, "#ff4d8d");
+  gradient.addColorStop(0, getThemeColor("--accent"));
+  gradient.addColorStop(0.6, getThemeColor("--surface"));
+  gradient.addColorStop(1, getThemeColor("--accent-pink"));
   context.fillStyle = gradient;
   context.fillRect(0, 0, screenWidth, screenHeight);
-  context.fillStyle = "#fff";
+  context.fillStyle = getThemeColor("--white");
   context.font = "700 44px Unbounded, sans-serif";
   context.textAlign = "center";
   context.fillText(title, screenWidth / 2, screenHeight / 2);
   return canvas;
+}
+
+function getThemeColor(token) {
+  const color = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+  if (!color) throw new Error(`Missing design color token: ${token}`);
+  return color;
 }
 
 function roundedRectangle(THREE, width, height, radius) {
@@ -54,6 +62,8 @@ export default function InteractivePhone({ onSelectProject }) {
   const canvas = useRef(null);
   const navigateScreen = useRef(null);
   const reduced = useReducedMotion();
+  const touchDevice = useTouchDevice();
+  const motionDisabled = reduced || touchDevice;
   const [index, setIndex] = useState(0);
   const [supported, setSupported] = useState(true);
 
@@ -68,7 +78,7 @@ export default function InteractivePhone({ onSelectProject }) {
     let animationFrame = 0;
     let resizeObserver;
     let intersectionObserver;
-    let visible = true;
+    let visible = false;
     let transition = null;
     let currentIndex = 0;
     let velocity = 0;
@@ -76,10 +86,12 @@ export default function InteractivePhone({ onSelectProject }) {
     let lastX = 0;
     let lastY = 0;
     let moved = 0;
-    let idle = reduced ? 0 : 2;
+    let idle = motionDisabled ? 0 : 2;
     let autoAdvance = 0;
     let lastFrame = performance.now();
-    let rotY = reduced ? 0.35 : Math.PI * 3;
+    const transitionDuration = motionDurationMs("--dur-base") / 1000;
+    const easeProgress = motionEase();
+    let rotY = motionDisabled ? 0.35 : Math.PI * 3;
     let rotX = 0.06;
     const disposables = [];
 
@@ -95,15 +107,15 @@ export default function InteractivePhone({ onSelectProject }) {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
       camera.position.set(0, 0, 9);
-      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+      scene.add(new THREE.AmbientLight(getThemeColor("--white"), 0.55));
 
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
+      const keyLight = new THREE.DirectionalLight(getThemeColor("--white"), 1.3);
       keyLight.position.set(3, 4, 6);
       scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0x7df9ff, 1.7);
+      const rimLight = new THREE.DirectionalLight(getThemeColor("--accent-soft"), 1.7);
       rimLight.position.set(-5, 2, -3);
       scene.add(rimLight);
-      const warmLight = new THREE.DirectionalLight(0xff4d8d, 1.2);
+      const warmLight = new THREE.DirectionalLight(getThemeColor("--accent-pink"), 1.2);
       warmLight.position.set(5, -3, -4);
       scene.add(warmLight);
 
@@ -114,7 +126,7 @@ export default function InteractivePhone({ onSelectProject }) {
       const frontZ = depth / 2 + bevel;
       const body = new THREE.Group();
       const titanium = new THREE.MeshStandardMaterial({
-        color: 0x3a2570,
+        color: getThemeColor("--palette-3a2570"),
         metalness: 0.78,
         roughness: 0.3,
       });
@@ -133,7 +145,7 @@ export default function InteractivePhone({ onSelectProject }) {
       body.add(new THREE.Mesh(bodyGeometry, titanium));
 
       const black = new THREE.MeshStandardMaterial({
-        color: 0x000000,
+        color: getThemeColor("--black"),
         roughness: 0.2,
         metalness: 0.2,
       });
@@ -197,7 +209,7 @@ export default function InteractivePhone({ onSelectProject }) {
           curveSegments: 16,
         }),
         new THREE.MeshStandardMaterial({
-          color: 0x14122e,
+          color: getThemeColor("--palette-14122e"),
           metalness: 0.35,
           roughness: 0.25,
         })
@@ -207,12 +219,12 @@ export default function InteractivePhone({ onSelectProject }) {
       body.add(cameraPlate);
 
       const lensRing = new THREE.MeshStandardMaterial({
-        color: 0xa6a9d8,
+        color: getThemeColor("--palette-a6a9d8"),
         metalness: 0.9,
         roughness: 0.25,
       });
       const lensGlass = new THREE.MeshStandardMaterial({
-        color: 0x05060b,
+        color: getThemeColor("--palette-05060b"),
         metalness: 0.9,
         roughness: 0.08,
       });
@@ -251,7 +263,7 @@ export default function InteractivePhone({ onSelectProject }) {
 
       const effects = new THREE.Group();
       scene.add(effects);
-      [[1.45, 1.25, 0x7df9ff, 0.6], [1.72, 1.95, 0xff4d8d, 0.45]].forEach(
+      [[1.45, 1.25, getThemeColor("--accent-soft"), 0.6], [1.72, 1.95, getThemeColor("--accent-pink"), 0.45]].forEach(
         ([radius, rotation, color, opacity]) => {
           const orbit = new THREE.Mesh(
             new THREE.TorusGeometry(radius, 0.012, 8, 160),
@@ -285,7 +297,7 @@ export default function InteractivePhone({ onSelectProject }) {
         new THREE.Points(
           particleGeometry,
           new THREE.PointsMaterial({
-            color: 0xd9c4ff,
+            color: getThemeColor("--palette-d9c4ff"),
             size: 0.04,
             transparent: true,
             opacity: 0.85,
@@ -304,6 +316,11 @@ export default function InteractivePhone({ onSelectProject }) {
       });
       disposables.push(texture);
 
+      const renderStaticFrame = () => {
+        texture.needsUpdate = true;
+        if (motionDisabled && visible) renderer.render(scene, camera);
+      };
+
       const resize = () => {
         if (!box.current) return;
         const boxWidth = box.current.clientWidth;
@@ -316,13 +333,21 @@ export default function InteractivePhone({ onSelectProject }) {
       resizeObserver = new ResizeObserver(resize);
       resizeObserver.observe(box.current);
       resize();
-      intersectionObserver = new IntersectionObserver(
-        (entries) => {
-          visible = entries[0].isIntersecting;
-        },
-        { threshold: 0 }
-      );
-      intersectionObserver.observe(box.current);
+      if ("IntersectionObserver" in window) {
+        intersectionObserver = new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible && !animationFrame) {
+            lastFrame = performance.now();
+            animationFrame = requestAnimationFrame(tick);
+          } else if (!visible && animationFrame) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = 0;
+          }
+        }, { threshold: 0 });
+        intersectionObserver.observe(box.current);
+      } else {
+        visible = true;
+      }
 
       const loadScreen = (item) =>
         new Promise((resolve) => {
@@ -340,7 +365,7 @@ export default function InteractivePhone({ onSelectProject }) {
               );
               const imageWidth = image.width * scale;
               const imageHeight = image.height * scale;
-              context.fillStyle = "#000";
+              context.fillStyle = getThemeColor("--black");
               context.fillRect(0, 0, screenWidth, screenHeight);
               context.drawImage(
                 image,
@@ -373,23 +398,28 @@ export default function InteractivePhone({ onSelectProject }) {
         previous.height = screenHeight;
         previous.getContext("2d").drawImage(screenCanvas, 0, 0);
         loadScreen(screens[currentIndex]).then((nextScreen) => {
+          if (motionDisabled) {
+            screenContext.drawImage(nextScreen, 0, 0);
+            renderStaticFrame();
+            return;
+          }
           transition = {
             progress: 0,
             done() {
               screenContext.drawImage(nextScreen, 0, 0);
-              texture.needsUpdate = true;
+              renderStaticFrame();
               transition = null;
             },
             step(delta) {
-              this.progress += delta / 0.5;
-              const eased = 1 - Math.pow(1 - Math.min(this.progress, 1), 3);
+              this.progress += delta / transitionDuration;
+              const eased = easeProgress(Math.min(this.progress, 1));
               screenContext.drawImage(previous, -direction * eased * screenWidth, 0);
               screenContext.drawImage(
                 nextScreen,
                 direction * (1 - eased) * screenWidth,
                 0
               );
-              texture.needsUpdate = true;
+              renderStaticFrame();
               if (this.progress >= 1) this.done();
             },
           };
@@ -398,6 +428,7 @@ export default function InteractivePhone({ onSelectProject }) {
       navigateScreen.current = goToScreen;
 
       const onPointerDown = (event) => {
+        if (motionDisabled) return;
         dragging = true;
         moved = 0;
         lastX = event.clientX;
@@ -406,7 +437,7 @@ export default function InteractivePhone({ onSelectProject }) {
         canvas.current.setPointerCapture(event.pointerId);
       };
       const onPointerMove = (event) => {
-        if (!dragging) return;
+        if (motionDisabled || !dragging) return;
         const deltaX = event.clientX - lastX;
         const deltaY = event.clientY - lastY;
         lastX = event.clientX;
@@ -431,47 +462,50 @@ export default function InteractivePhone({ onSelectProject }) {
       canvas.current.addEventListener("pointercancel", onPointerCancel);
 
       const tick = (now) => {
-        animationFrame = requestAnimationFrame(tick);
+        animationFrame = 0;
         const delta = Math.min((now - lastFrame) / 1000, 0.05);
         lastFrame = now;
         if (!visible) return;
 
-        if (!dragging) {
-          rotY += velocity;
-          velocity *= 0.94;
-          idle += delta;
-          if (idle > 1.5) {
-            const base = Math.round(rotY / (Math.PI * 2)) * Math.PI * 2;
-            const target = base + (reduced ? 0.35 : Math.sin(now / 1000 * 0.7) * 0.4);
-            rotY += (target - rotY) * 0.045;
-            rotX += (0.06 - rotX) * 0.05;
+        if (motionDisabled) {
+          rig.rotation.set(0, 0.35, 0);
+          rig.position.y = 0;
+        } else {
+          if (!dragging) {
+            rotY += velocity;
+            velocity *= 0.94;
+            idle += delta;
+            if (idle > 1.5) {
+              const base = Math.round(rotY / (Math.PI * 2)) * Math.PI * 2;
+              const target = base + Math.sin(now / 1000 * 0.7) * 0.4;
+              rotY += (target - rotY) * 0.045;
+              rotX += (0.06 - rotX) * 0.05;
+            }
           }
-        }
-
-        rig.rotation.set(rotX, rotY, 0);
-        rig.position.y = reduced ? 0 : Math.sin(now / 1000 * 1.1) * 0.06;
-        if (!reduced) {
+          rig.rotation.set(rotX, rotY, 0);
+          rig.position.y = Math.sin(now / 1000 * 1.1) * 0.06;
           effects.rotation.y += delta * 0.18;
           effects.rotation.z = Math.sin(now / 4000) * 0.12;
         }
         if (transition) transition.step(delta);
-        else if (!reduced && !dragging) {
+        else if (!motionDisabled && !dragging) {
           autoAdvance += delta;
           if (autoAdvance > 4.5) goToScreen(currentIndex + 1, 1);
         }
         renderer.render(scene, camera);
+        if (!motionDisabled && visible) animationFrame = requestAnimationFrame(tick);
       };
 
       loadScreen(screens[0]).then((image) => {
         screenContext.drawImage(image, 0, 0);
-        texture.needsUpdate = true;
+        renderStaticFrame();
       });
-      animationFrame = requestAnimationFrame(tick);
+      if (!intersectionObserver) animationFrame = requestAnimationFrame(tick);
 
       return () => {
         cancelAnimationFrame(animationFrame);
         resizeObserver.disconnect();
-        intersectionObserver.disconnect();
+        intersectionObserver?.disconnect();
         canvas.current?.removeEventListener("pointerdown", onPointerDown);
         canvas.current?.removeEventListener("pointermove", onPointerMove);
         canvas.current?.removeEventListener("pointerup", onPointerUp);
@@ -486,7 +520,7 @@ export default function InteractivePhone({ onSelectProject }) {
       setSupported(false);
       return undefined;
     }
-  }, [reduced]);
+  }, [motionDisabled]);
 
   const selectProject = () => {
     onSelectProject?.(screens[index].slug);
@@ -505,7 +539,7 @@ export default function InteractivePhone({ onSelectProject }) {
         <canvas
           ref={canvas}
           className="p3-canvas"
-          aria-label="3D phone showing app screenshots. Drag to rotate."
+          aria-label={motionDisabled ? "Static 3D phone showing app screenshots." : "3D phone showing app screenshots. Drag to rotate."}
         />
       ) : (
         <div className="p3-fallback" aria-label={`${screens[index]?.title ?? "Project"} phone preview`}>
@@ -531,7 +565,7 @@ export default function InteractivePhone({ onSelectProject }) {
               ›
             </button>
           </div>
-          <p className="hint">Drag to spin the phone. Tap the screen to swipe.</p>
+          <p className="hint">{motionDisabled ? "Use the arrows to browse project previews." : "Drag to spin the phone. Tap the screen to swipe."}</p>
         </>
       )}
     </div>

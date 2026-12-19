@@ -18,6 +18,7 @@ const sourceProjects = [
     folder: "preview/coinly/",
     screenshots: ["dashboard.png", "Activity.png", "Dark.png"],
     links: [["GitHub", "https://github.com/shikhar11x/coinly"]],
+    featured: true,
   },
   {
     title: "BookMyGroom",
@@ -29,6 +30,7 @@ const sourceProjects = [
     folder: "preview/bookmygroom/",
     screenshots: ["home.png", "explore.png", "booking.png", "pass.png"],
     links: [["GitHub", "https://github.com/shikhar11x/bookmygroom"]],
+    featured: true,
   },
   {
     title: "CodeLink",
@@ -40,6 +42,7 @@ const sourceProjects = [
     folder: "preview/codelink/",
     screenshots: ["mob1.jpeg", "mob2.jpeg", "mob3.jpeg", "mob5.jpeg", "web1.png", "web2.png", "web3.png", "web4.png", "web5.png", "web6.png"],
     links: [["GitHub", "https://github.com/shikhar11x/Flutter-codeLink"], ["Live demo", "https://codelink-11x.vercel.app"]],
+    featured: true,
   },
   {
     title: "DropLink",
@@ -52,17 +55,19 @@ const sourceProjects = [
     folder: "preview/droplink/",
     screenshots: ["Home.png", "dowload page.png"],
     links: [["GitHub", "https://github.com/shikhar11x/DropLink"], ["Live demo", "https://droplink11x.vercel.app/"]],
+    featured: true,
   },
   {
-    title: "AdStacks Dashboard",
-    platform: "Web dashboard",
+    title: "Employee Management Dashboard",
+    platform: "Web, tablet & mobile",
     filters: ["web", "mobile"],
     description:
-      "Responsive Flutter dashboard for office management: analytics charts, employee management and attendance tracking.",
+      "Responsive Flutter dashboard for managing employees, attendance, projects, analytics, and company operations across web, tablet, and mobile.",
     technologies: ["Flutter Web", "fl_chart", "Responsive UI"],
     folder: "preview/Dashboard/",
     screenshots: ["mob4.jpg", "mob5.jpg", "mob6.jpg", "mob7.jpg", "mob8.jpg", "mob9.jpg", "mob10.jpg", "web6.png", "web8.png", "web11.png"],
-    links: [["GitHub", "https://github.com/shikhar11x/adStacks_Dashboard"], ["Live demo", "https://ad-stacks-dashboard-shikhar11x.vercel.app/"]],
+    links: [["GitHub", "https://github.com/shikhar11x/Flutter-Employee-Management"], ["Live demo", "https://ad-stacks-dashboard-shikhar11x.vercel.app/"]],
+    featured: true,
   },
   {
     title: "Vanguard Safety",
@@ -73,7 +78,8 @@ const sourceProjects = [
     technologies: ["Flutter", "Firebase", "GetX", "GPS"],
     folder: "preview/mvp/",
     screenshots: ["home.jpeg", "sos.jpeg", "gps.jpeg", "incident.jpeg", "incident2.jpeg", "login.jpeg", "otp.jpeg", "admin1.jpeg", "admin2.jpeg"],
-    links: [["GitHub", "https://github.com/shikhar11x/Flutter-Vanguard-Safety"]],
+    links: [["GitHub", "https://github.com/shikhar11x/flutter-vanguard-safety-app"]],
+    featured: true,
   },
   {
     title: "NADA Profiles",
@@ -191,11 +197,29 @@ const sourceProjects = [
 ];
 
 const slug = (title) => title.toLowerCase().replace(/\W+/g, "-");
-
 export const portfolioProjects = sourceProjects.map((project) => {
   const screenshots = project.screenshots.map((name) =>
     screenshotUrl(`${project.folder}${name}`)
   );
+  const demoUrl =
+    project.demoUrl ??
+    project.links.find(([label]) => /demo|figma/i.test(label))?.[1] ??
+    null;
+  const apkUrl =
+    project.apkUrl ??
+    project.links.find(([label]) => /apk|play store/i.test(label))?.[1] ??
+    null;
+  const githubUrl =
+    project.githubUrl ??
+    project.links.find(([label]) => /github/i.test(label))?.[1] ??
+    null;
+  const detailsTodo = [
+    !project.role && "TODO: Confirm personal role.",
+    !project.challenge && "TODO: Add a verified challenge.",
+    !project.solution && "TODO: Add a verified solution.",
+    !project.result && "TODO: Add a verified result or metric.",
+    !demoUrl && !apkUrl && "TODO: Add a demo or APK link if available.",
+  ].filter(Boolean);
   const monitorScreens = screenshots.filter(
     (_, index) =>
       project.allScreenshotsOnMonitor ||
@@ -210,6 +234,16 @@ export const portfolioProjects = sourceProjects.map((project) => {
   return {
     ...project,
     slug: slug(project.title),
+    shortDescription: project.shortDescription ?? project.description,
+    techStack: project.techStack ?? project.technologies,
+    role: project.role ?? null,
+    challenge: project.challenge ?? null,
+    solution: project.solution ?? null,
+    result: project.result ?? null,
+    demoUrl,
+    apkUrl,
+    githubUrl,
+    detailsTodo: project.detailsTodo ?? detailsTodo,
     monitorScreens,
     phoneScreens,
     screenshots: [

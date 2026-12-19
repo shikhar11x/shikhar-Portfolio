@@ -1,67 +1,65 @@
-import { useRef } from "react";
-import { useGSAP, gsap } from "../animations/gsapConfig";
-import useReducedMotion from "../hooks/useReducedMotion";
+import { useEffect, useRef, useState } from "react";
 import { personalInfo } from "../data/personalInfo";
 import Button from "../components/common/Button";
+import { Copy } from "lucide-react";
+import Section from "../components/common/Section";
+import Reveal from "../components/common/Reveal";
 
 const line = "block overflow-hidden pb-[0.08em]";
 
 export default function Contact() {
-  const root = useRef(null);
-  const reduced = useReducedMotion();
+  const toastTimer = useRef(0);
+  const [copyStatus, setCopyStatus] = useState("");
   const { email, website, linkedin, github, resume } = personalInfo;
 
-  useGSAP(
-    () => {
-      if (reduced) return;
-      const st = { trigger: root.current, start: "top 65%", once: true };
-      gsap.from("[data-cta-line]", {
-        yPercent: 110,
-        z: -40,
-        rotationX: -14,
-        transformPerspective: 1000,
-        transformOrigin: "50% 100%",
-        duration: 1.1,
-        stagger: 0.12,
-        ease: "power4.out",
-        scrollTrigger: st,
-      });
-      gsap.from("[data-cta-link]", {
-        autoAlpha: 0,
-        y: 24,
-        z: -24,
-        rotationX: -8,
-        transformPerspective: 800,
-        transformOrigin: "50% 100%",
-        stagger: 0.1,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: { ...st, start: "top 55%" },
-      });
-    },
-    { scope: root, dependencies: [reduced] }
-  );
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
   const noLinks = !email && !website && !linkedin && !github && !resume;
+  const showCopyStatus = (message) => {
+    setCopyStatus(message);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setCopyStatus(""), 2400);
+  };
+  const copyEmail = async () => {
+    if (!navigator.clipboard?.writeText) {
+      showCopyStatus("Clipboard access is unavailable. Use the email button instead.");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(email);
+      showCopyStatus("Email copied.");
+    } catch {
+      showCopyStatus("Could not copy the email. Use the email button instead.");
+    }
+  };
 
   return (
-    <section id="contact" ref={root} className="section border-t border-line pb-10">
-      <div className="container-x">
-        <h2 className="display m-0 mb-12 text-[clamp(3.4rem,12vw,11rem)] leading-[0.86]">
+    <Section id="contact" className="contact-section pb-10">
+      <Reveal>
+        <h2 className="display contact-heading m-0 mb-12 leading-[0.86]">
           <span className="sr-only">Have a good idea? Let&apos;s build it.</span>
-          <span aria-hidden="true" className={line}><span data-cta-line className="block">Have a good idea?</span></span>
-          <span aria-hidden="true" className={`${line} text-lime`}><span data-cta-line className="block">Let&apos;s build it.</span></span>
+          <span aria-hidden="true" className={line}><span className="block">Have a good idea?</span></span>
+          <span aria-hidden="true" className={`${line} text-accent`}><span className="block">Let&apos;s build it.</span></span>
         </h2>
+      </Reveal>
 
         <div className="flex flex-wrap items-center gap-4">
-          {email && <Button data-cta-link href={`mailto:${email}`} variant="lime" icon>{email}</Button>}
-          {website && <Button data-cta-link href={website} icon>Website</Button>}
-          {linkedin && <Button data-cta-link href={linkedin} icon>LinkedIn</Button>}
-          {github && <Button data-cta-link href={github} icon>GitHub</Button>}
-          {resume && <Button data-cta-link href={resume} download>Download résumé</Button>}
+          {email && <Reveal className="reveal--inline"><Button href={`mailto:${email}`} variant="primary" icon>{email}</Button></Reveal>}
+          {website && <Reveal className="reveal--inline"><Button href={website} icon>Website</Button></Reveal>}
+          {linkedin && <Reveal className="reveal--inline"><Button href={linkedin} icon>LinkedIn</Button></Reveal>}
+          {github && <Reveal className="reveal--inline"><Button href={github} icon>GitHub</Button></Reveal>}
+          {resume && <Reveal className="reveal--inline"><Button href={resume} target="_blank" rel="noopener noreferrer">Resume</Button></Reveal>}
+          {email && (
+            <Reveal className="reveal--inline">
+              <Button onClick={copyEmail}>
+              <Copy size={17} aria-hidden="true" /> Copy email
+              </Button>
+            </Reveal>
+          )}
         </div>
+        {copyStatus && <p className="email-toast" role="status" aria-live="polite">{copyStatus}</p>}
         {noLinks && <p className="mt-6 text-mute">Add your email and profile links in src/data/personalInfo.js.</p>}
-      </div>
-    </section>
+    </Section>
   );
 }

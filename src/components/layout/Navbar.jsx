@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Mail } from "lucide-react";
 import { navigation } from "../../data/navigation";
 import { personalInfo } from "../../data/personalInfo";
 import { scrollToTarget, stopScroll, startScroll } from "../../animations/smoothScroll";
@@ -46,13 +47,13 @@ export default function Navbar({ ready }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[60] transition-[translate,opacity] duration-700 ${ready ? "" : "-translate-y-full opacity-0"}`}
+      className={`site-header fixed inset-x-0 top-0 z-[60] ${ready ? "is-ready" : ""}`}
       style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
     >
       {/* blur lives on its own layer: backdrop-filter on the header would trap the fixed mobile menu */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 -z-10 bg-bg/85 backdrop-blur-md transition-opacity duration-300 ${scrolled || open ? "opacity-100" : "opacity-0"}`}
+        className={`site-header-backdrop absolute inset-0 -z-10 bg-bg/85 backdrop-blur-md ${scrolled || open ? "opacity-100" : "opacity-0"}`}
       />
       <nav
         aria-label="Primary"
@@ -66,7 +67,7 @@ export default function Navbar({ ready }) {
 
         <ul
           id="site-menu"
-          className={`menu-panel fixed inset-x-0 top-16 bottom-0 flex flex-col justify-end gap-1 bg-bg px-5 pb-12 md:static md:flex md:flex-row md:gap-8 md:bg-transparent md:p-0 ${open ? "open" : ""}`}
+          className={`menu-panel fixed inset-x-0 top-16 bottom-0 flex flex-col justify-end gap-1 bg-bg px-5 pb-12 lg:static lg:flex lg:flex-row lg:gap-8 lg:bg-transparent lg:p-0 ${open ? "open" : ""}`}
           style={{ listStyle: "none", margin: 0 }}
         >
           {navigation.map((item) => (
@@ -75,8 +76,8 @@ export default function Navbar({ ready }) {
                 href={item.href}
                 onClick={(e) => go(e, item.href)}
                 aria-current={active === item.href ? "true" : undefined}
-                className={`block whitespace-nowrap py-1 text-[clamp(2rem,10vw,3.2rem)] leading-[1.05] no-underline transition-colors font-display uppercase md:py-2 md:font-body md:text-base md:normal-case md:font-medium ${
-                  active === item.href ? "text-white" : "text-ink md:text-mute"
+                className={`menu-link block whitespace-nowrap py-1 leading-[1.05] no-underline font-display uppercase lg:py-2 lg:font-body lg:text-base lg:normal-case lg:font-medium ${
+                  active === item.href ? "text-white" : "text-ink lg:text-mute"
                 } hover:text-ice`}
               >
                 {item.label}
@@ -85,9 +86,20 @@ export default function Navbar({ ready }) {
           ))}
         </ul>
 
+        {personalInfo.email && (
+          <a
+            className="nav-email-action"
+            href={`mailto:${personalInfo.email}`}
+            aria-label={`Email ${personalInfo.name}`}
+            title={`Email ${personalInfo.name}`}
+          >
+            <Mail size={18} aria-hidden="true" />
+          </a>
+        )}
+
         <button
           type="button"
-          className="min-h-11 cursor-pointer border-0 bg-transparent px-1 font-bold text-ink md:hidden"
+          className="min-h-11 cursor-pointer border-0 bg-transparent px-1 font-bold text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((o) => !o)}

@@ -10,13 +10,13 @@ export const personalInfo = {
     "I build polished Flutter apps with clean architecture, smooth animations, and real-world integrations.",
   about: {
     statement:
-      "I’m a Flutter developer building useful cross-platform apps with Dart, thoughtful UI, and reliable integrations.",
+      "I’m a Flutter developer building Android-first apps, with web support where needed.",
     paragraphs: [
       "I’m pursuing a B.Tech in Computer Science at K.R. Mangalam University, graduating in 2027. I’ve also worked as an SAP Basis intern in system management.",
-      "My work spans Flutter and Dart, Firebase, Supabase, REST APIs, and app experiences built for real users. I enjoy taking an idea from a clear design through to a dependable release.",
+      "My projects use Flutter and Dart with Firebase, Supabase, REST APIs, and AI integrations. I focus on practical interfaces, reliable flows, and careful integration work.",
     ],
   },
-  email: "",
+  email: "11.shikharbajpai@gmail.com",
   website: "https://www.shikhar-xi.me/",
   linkedin: "https://www.linkedin.com/in/shikhar11x/",
   github: "https://github.com/shikhar11x",
