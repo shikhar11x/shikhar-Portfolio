@@ -1,28 +1,66 @@
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { navigation } from "../../data/navigation";
 import { personalInfo } from "../../data/personalInfo";
 import { scrollToTarget } from "../../animations/smoothScroll";
 
+const socialLinks = [
+  { label: "Website", href: personalInfo.website },
+  { label: "LinkedIn", href: personalInfo.linkedin },
+  { label: "GitHub", href: personalInfo.github },
+].filter((link) => link.href);
+
+function scrollLink(event, href) {
+  event.preventDefault();
+  scrollToTarget(href);
+}
+
 export default function Footer() {
   return (
-    <footer className="pb-10 pt-6 text-sm text-mute">
-      <div className="container-x flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-        <span>© {new Date().getFullYear()} {personalInfo.name}</span>
-        <ul className="flex gap-6" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-          {navigation.slice(0, 4).map((n) => (
-            <li key={n.href}>
+    <footer className="site-footer">
+      <div className="container-x">
+        <div className="site-footer-main">
+          <a
+            className="site-footer-brand"
+            href="#hero"
+            onClick={(event) => scrollLink(event, "#hero")}
+          >
+            <strong>{personalInfo.name}</strong>
+            <span>Flutter developer · {personalInfo.location}</span>
+          </a>
+
+          <nav className="site-footer-nav" aria-label="Footer navigation">
+            {navigation.map((item) => (
               <a
-                href={n.href}
-                className="no-underline hover:text-ink"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget(n.href);
-                }}
+                key={item.href}
+                href={item.href}
+                onClick={(event) => scrollLink(event, item.href)}
               >
-                {n.label}
+                {item.label}
               </a>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </nav>
+        </div>
+
+        <div className="site-footer-bottom">
+          <span className="site-footer-copyright">
+            © {new Date().getFullYear()} {personalInfo.name}
+          </span>
+          <nav className="site-footer-socials" aria-label="Social profiles">
+            {socialLinks.map(({ label, href }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                {label} <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+          <a
+            className="site-footer-top"
+            href="#hero"
+            onClick={(event) => scrollLink(event, "#hero")}
+          >
+            <ArrowUp size={14} aria-hidden="true" />
+            <span>Back to top</span>
+          </a>
+        </div>
       </div>
     </footer>
   );

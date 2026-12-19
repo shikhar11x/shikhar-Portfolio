@@ -24,7 +24,17 @@ export default function AnimatedText({
   useGSAP(
     () => {
       if (reduced || !active) return;
-      const vars = { yPercent: 110, duration: 1, stagger, delay, ease: "power4.out" };
+      const vars = {
+        yPercent: 110,
+        z: -28,
+        rotationX: -14,
+        transformPerspective: 900,
+        transformOrigin: "50% 100%",
+        duration: 1,
+        stagger,
+        delay,
+        ease: "power4.out",
+      };
       if (scroll) vars.scrollTrigger = { trigger: ref.current, start: "top 90%", once: true };
       gsap.from(ref.current.querySelectorAll("[data-word]"), vars);
     },

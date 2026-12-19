@@ -14,6 +14,11 @@ export default function Resume() {
       gsap.from("[data-resume-reveal]", {
         autoAlpha: 0,
         y: 28,
+        z: -32,
+        rotationX: -9,
+        rotationY: 2,
+        transformPerspective: 1000,
+        transformOrigin: "50% 80%",
         duration: 0.85,
         stagger: 0.09,
         ease: "power3.out",

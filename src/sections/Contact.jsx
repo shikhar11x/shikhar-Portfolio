@@ -15,8 +15,29 @@ export default function Contact() {
     () => {
       if (reduced) return;
       const st = { trigger: root.current, start: "top 65%", once: true };
-      gsap.from("[data-cta-line]", { yPercent: 110, duration: 1.1, stagger: 0.12, ease: "power4.out", scrollTrigger: st });
-      gsap.from("[data-cta-link]", { autoAlpha: 0, y: 24, stagger: 0.1, duration: 0.8, ease: "power3.out", scrollTrigger: { ...st, start: "top 55%" } });
+      gsap.from("[data-cta-line]", {
+        yPercent: 110,
+        z: -40,
+        rotationX: -14,
+        transformPerspective: 1000,
+        transformOrigin: "50% 100%",
+        duration: 1.1,
+        stagger: 0.12,
+        ease: "power4.out",
+        scrollTrigger: st,
+      });
+      gsap.from("[data-cta-link]", {
+        autoAlpha: 0,
+        y: 24,
+        z: -24,
+        rotationX: -8,
+        transformPerspective: 800,
+        transformOrigin: "50% 100%",
+        stagger: 0.1,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: { ...st, start: "top 55%" },
+      });
     },
     { scope: root, dependencies: [reduced] }
   );

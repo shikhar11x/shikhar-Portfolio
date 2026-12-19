@@ -3,6 +3,7 @@ export const navigation = [
   { label: "Work", href: "#work" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Resume", href: "#resume" },
+  { label: "GitHub", href: "#github-stats" },
   { label: "Contact", href: "#contact" },
+  { label: "Resume", href: "#resume" },
 ];

@@ -55,7 +55,15 @@ export default function Hero({ ready, onSelectProject }) {
     () => {
       if (!ready || reduced) return;
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.from("[data-hero-line]", { yPercent: 105, duration: 1.3, stagger: 0.14 })
+      tl.from("[data-hero-line]", {
+        yPercent: 105,
+        z: -45,
+        rotationX: -16,
+        transformPerspective: 1000,
+        transformOrigin: "50% 100%",
+        duration: 1.3,
+        stagger: 0.14,
+      })
         .from("[data-hero-bar]", { scaleX: 0, duration: 1.2, ease: "power3.inOut" }, "-=0.9")
         .from("[data-hero-fade]", { autoAlpha: 0, y: 24, duration: 0.9, stagger: 0.1 }, "-=0.8");
       gsap.to("[data-hero-name]", {
