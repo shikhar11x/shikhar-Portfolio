@@ -36,7 +36,7 @@
   }
   html::-webkit-scrollbar-thumb {
     border: 2px solid #190a30;
-    border-radius: 999px;
+    border-radius: 99px;
     background: linear-gradient(180deg, #7df9ff, #871dfb 55%, #ff4d8d);
   }
   html::-webkit-scrollbar-thumb:hover {
@@ -526,6 +526,266 @@
     margin-top: 0.8rem;
     color: var(--color-mute);
   }
+
+  .github-section {
+    overflow: hidden;
+    background: radial-gradient(ellipse at 82% 45%, rgb(135 29 251 / 12%), transparent 42%);
+  }
+  .github-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .github-heading .projects-kicker { margin-bottom: 0.65rem; color: var(--color-ice); }
+  .github-title { font-size: clamp(2.8rem, 7vw, 6rem); }
+  .github-profile-link {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .github-profile-link:hover { transform: translateY(-2px); border-color: var(--color-ice); color: var(--color-ice); }
+  .github-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.8rem 0.55rem 0.55rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgb(44 16 80 / 55%);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .github-profile-card:hover { transform: translateY(-2px); border-color: rgb(125 249 255 / 55%); }
+  .github-profile-card img {
+    display: block;
+    width: 3.2rem;
+    height: 3.2rem;
+    flex: 0 0 auto;
+    border: 2px solid rgb(125 249 255 / 65%);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .github-profile-card > span { display: grid; min-width: 0; gap: 0.12rem; }
+  .github-profile-card strong { max-width: 11rem; overflow: hidden; font-size: 0.85rem; text-overflow: ellipsis; white-space: nowrap; }
+  .github-profile-card small { color: var(--color-mute); font-size: 0.72rem; }
+  .github-profile-card > svg { flex: 0 0 auto; color: var(--color-ice); }
+  .github-status {
+    margin: 0;
+    padding: 2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: rgb(44 16 80 / 42%);
+    color: var(--color-mute);
+  }
+  .github-status.is-error { border-color: rgb(255 77 141 / 35%); color: #ff9cbd; }
+  .github-refresh-status { margin: 0.75rem 0 0; color: #ff9cbd; font-size: 0.8rem; }
+  .github-contribution-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(230px, 0.8fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin-top: 2rem;
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border: 1px solid rgb(135 29 251 / 38%);
+    border-radius: 1.15rem;
+    background:
+      radial-gradient(ellipse at 5% 100%, rgb(135 29 251 / 14%), transparent 35%),
+      linear-gradient(145deg, rgb(44 16 80 / 82%), rgb(25 10 48 / 86%));
+    box-shadow: inset 0 1px rgb(255 255 255 / 7%), 0 18px 55px rgb(0 0 0 / 18%);
+  }
+  .github-panel-kicker {
+    color: var(--color-ice);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .github-contribution-total { margin: 0.35rem 0 1.2rem; }
+  .github-contribution-total strong {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.07em;
+    line-height: 1;
+  }
+  .github-contribution-total em {
+    margin-left: 0.35rem;
+    color: #d3b6ff;
+    font-family: Georgia, serif;
+    font-size: clamp(1.4rem, 3vw, 2.4rem);
+  }
+  .github-month-bars {
+    position: relative;
+    display: flex;
+    height: 154px;
+    align-items: end;
+    gap: clamp(0.25rem, 1vw, 0.7rem);
+    background: repeating-linear-gradient(
+      to top,
+      transparent 0,
+      transparent calc(25% - 1px),
+      rgb(255 255 255 / 6%) calc(25% - 1px),
+      rgb(255 255 255 / 6%) 25%
+    );
+  }
+  .github-month-column {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    gap: 0.5rem;
+  }
+  .github-month-column::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 18% 1.3rem;
+    border: 1px solid rgb(255 255 255 / 4%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 3%);
+    content: "";
+  }
+  .github-month-bar {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(68%, 1.8rem);
+    max-height: calc(100% - 1.35rem);
+    min-height: 4px;
+    border-radius: 0.45rem 0.45rem 0.2rem 0.2rem;
+    background: linear-gradient(180deg, var(--color-ice), #b474ff 48%, var(--color-pink));
+    box-shadow: 0 0 1rem rgb(135 29 251 / 35%);
+    transition: filter 0.2s, box-shadow 0.2s;
+  }
+  .github-month-column:hover .github-month-bar {
+    filter: brightness(1.2);
+    box-shadow: 0 0 1.2rem rgb(125 249 255 / 38%);
+  }
+  .github-month-column small { color: var(--color-mute); font-size: 0.58rem; font-weight: 600; }
+  .github-streak-stats {
+    display: grid;
+    align-content: center;
+    margin: 0;
+  }
+  .github-streak-stats > div { padding: 0.9rem 0; border-bottom: 1px solid var(--color-line); }
+  .github-streak-stats > div:last-child { border-bottom: 0; }
+  .github-streak-stats dt { color: var(--color-mute); font-size: 0.78rem; }
+  .github-streak-stats dt span { color: #b990ed; }
+  .github-streak-stats dd {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: -0.06em;
+    line-height: 1.15;
+  }
+  .github-streak-stats dd small { color: #bca7d2; font-family: var(--font-body); font-size: 0.85em; }
+  .github-calendar-panel {
+    margin-top: 1.25rem;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border: 1px solid rgb(135 29 251 / 38%);
+    border-radius: 1.15rem;
+    background:
+      radial-gradient(ellipse at 90% 10%, rgb(255 77 141 / 8%), transparent 34%),
+      linear-gradient(145deg, rgb(44 16 80 / 70%), rgb(25 10 48 / 86%));
+  }
+  .github-calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .github-calendar-heading h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .github-calendar-heading h3 span {
+    background: linear-gradient(90deg, var(--color-lime), var(--color-pink));
+    background-clip: text;
+    color: transparent;
+    font-style: italic;
+  }
+  .github-calendar-heading small {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid rgb(125 249 255 / 22%);
+    border-radius: 999px;
+    background: rgb(125 249 255 / 5%);
+    color: var(--color-ice);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .github-calendar-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.65rem;
+    scrollbar-color: #871dfb #190a30;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+  .github-calendar-scroll::-webkit-scrollbar { height: 8px; }
+  .github-calendar-scroll::-webkit-scrollbar-track { border-radius: 99px; background: #190a30; }
+  .github-calendar-scroll::-webkit-scrollbar-thumb {
+    border-radius: 99px;
+    background: linear-gradient(90deg, #7df9ff, #871dfb 55%, #ff4d8d);
+  }
+  .github-calendar-scroll:focus-visible { outline: 2px solid var(--color-ice); outline-offset: 3px; }
+  .github-calendar-months, .github-calendar {
+    display: grid;
+    width: max(100%, 720px);
+    min-width: 720px;
+    grid-template-columns: repeat(53, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .github-calendar-months { min-height: 1rem; margin-bottom: 0.35rem; }
+  .github-calendar-months span { color: var(--color-mute); font-size: 0.57rem; white-space: nowrap; }
+  .github-calendar-week { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; }
+  .github-calendar-day {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid rgb(255 255 255 / 4%);
+    border-radius: 3px;
+    background: #30203b;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .github-calendar-day.level-1, .github-calendar-legend .level-1 { background: #542774; }
+  .github-calendar-day.level-2, .github-calendar-legend .level-2 { background: #783bb2; }
+  .github-calendar-day.level-3, .github-calendar-legend .level-3 { background: #b24be0; }
+  .github-calendar-day.level-4, .github-calendar-legend .level-4 { background: var(--color-ice); }
+  .github-calendar-day.level-empty { visibility: hidden; }
+  .github-calendar-day:not(.level-empty):hover {
+    z-index: 1;
+    transform: scale(1.25);
+    outline: 1px solid rgb(255 255 255 / 75%);
+    box-shadow: 0 0 0.8rem rgb(125 249 255 / 36%);
+  }
+  .github-calendar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 0.3rem;
+    margin-top: 0.55rem;
+    color: var(--color-mute);
+    font-size: 0.6rem;
+  }
+  .github-calendar-legend i { width: 0.65rem; aspect-ratio: 1; border-radius: 3px; background: #30203b; }
 }
 
 @keyframes scroll-drop { to { top: 100%; } }
@@ -568,7 +828,7 @@
   .hero-name { font-size: clamp(4rem, 16vw, 7.2rem); }
   .hero-rule { margin-block: 1.5rem; }
   .hero-summary { grid-template-columns: minmax(0, 1fr); }
-  .hero-role { font-size: 1.35rem; }
+  .hero-role { font-size: clamp(1.1rem, 5.5vw, 1.35rem); }
   .hero-stack { flex-basis: 100%; margin: 0.3rem 0 0 0.25rem; }
   .hero-art { min-height: 470px; margin-top: -0.25rem; }
   .p3 { height: 68vh; min-height: 390px; }
@@ -602,6 +862,16 @@
   .resume-pdf-preview { height: clamp(280px, 88vw, 360px); }
   .resume-copy { grid-column: auto; }
   .resume-actions .btn { flex: 1 1 180px; }
+  .github-heading { align-items: start; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+  .github-profile-card { align-self: stretch; width: fit-content; max-width: 100%; }
+  .github-contribution-panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .github-contribution-total { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .github-month-bars { height: 110px; gap: 0.25rem; }
+  .github-month-column small { font-size: 0.5rem; }
+  .github-streak-stats { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .github-streak-stats > div:last-child { grid-column: 1 / -1; }
+  .github-calendar-heading { align-items: start; }
+  .github-calendar-months, .github-calendar { min-width: 720px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

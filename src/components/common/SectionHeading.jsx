@@ -6,7 +6,7 @@ export default function SectionHeading({ title, className = "" }) {
       as="h2"
       text={title}
       scroll
-      className={`display text-[clamp(3.2rem,9vw,8rem)] ${className}`}
+      className={`display text-[clamp(2.5rem,9vw,8rem)] ${className}`}
     />
   );
 }
