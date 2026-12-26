@@ -6,4 +6,5 @@ export const navigation = [
   { label: "GitHub", href: "#github-stats" },
   { label: "Contact", href: "#contact" },
   { label: "Resume", href: "#resume" },
+  { label: "Quick Links", href: "#quick-links" },
 ];

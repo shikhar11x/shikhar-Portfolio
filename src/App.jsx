@@ -14,6 +14,7 @@ import Experience from "./sections/Experience";
 import Approach from "./sections/Approach";
 import Contact from "./sections/Contact";
 import Resume from "./sections/Resume";
+import QuickLinks from "./sections/QuickLinks";
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -46,6 +47,7 @@ export default function App() {
         <Approach />
         <Contact />
         <Resume />
+        <QuickLinks />
       </main>
       <Footer />
     </SmoothScroll>

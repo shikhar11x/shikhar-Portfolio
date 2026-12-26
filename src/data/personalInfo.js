@@ -20,6 +20,10 @@ export const personalInfo = {
   website: "https://www.shikhar-xi.me/",
   linkedin: "https://www.linkedin.com/in/shikhar11x/",
   github: "https://github.com/shikhar11x",
+  landingPages: {
+    coinly: "https://coinly-landingpage.vercel.app/",
+    bookMyGroom: "https://bookmygroom-landingpage.vercel.app/",
+  },
   resume: "/ShikharBajpai-Resume.pdf",
   location: "Gurugram",
   timeZone: "Asia/Kolkata",
